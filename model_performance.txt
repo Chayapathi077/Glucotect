@@ -1,0 +1,14 @@
+Model Accuracy: 0.7338
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.80      0.79      0.79        99
+           1       0.62      0.64      0.63        55
+
+    accuracy                           0.73       154
+   macro avg       0.71      0.71      0.71       154
+weighted avg       0.73      0.73      0.73       154
+
+Cross-validation scores: [0.79674797 0.79674797 0.76422764 0.7398374  0.79508197]
+Average CV score: 0.7785 (+/- 0.0460)

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detailed Health Check</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .container {
+            flex: 1;
+            margin-bottom: 20px;
+        }
+        .glass-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            flex: 1;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+        .health-icon {
+            font-size: 2rem;
+            color: #fff;
+            margin-right: 15px;
+        }
+        .header-text {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin: 0;
+        }
+        .nav-button {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            font-size: 0.9rem;
+        }
+        .nav-button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            transform: translateY(-2px);
+        }
+        .section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .section-title {
+            color: white;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        .section-title i {
+            margin-right: 10px;
+        }
+        .form-check {
+            margin-bottom: 15px;
+            color: white;
+        }
+        .form-check-input {
+            margin-top: 0.3em;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .form-check-input:checked {
+            background-color: #764ba2;
+            border-color: #764ba2;
+        }
+        .form-label {
+            color: white;
+            margin-bottom: 10px;
+        }
+        .form-control {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(5px);
+        }
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: white;
+            box-shadow: none;
+        }
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .btn-primary {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+            color: white;
+            font-size: 1rem;
+            padding: 10px 30px;
+            margin-top: 20px;
+        }
+        .btn-primary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            font-size: 0.9rem;
+        }
+        .footer a {
+            color: white;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <i class="fas fa-stethoscope health-icon"></i>
+            <h1 class="header-text">Detailed Health Check</h1>
+        </div>
+        <a href="{{ url_for('home') }}" class="nav-button">
+            <i class="fas fa-home"></i>  Back to Home
+        </a>
+    </div>
+
+    <div class="container">
+        <form action="{{ url_for('run_detailed_prediction') }}" method="post" class="needs-validation" novalidate>
+            <!-- Cardiovascular Disease Section -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-heartbeat" style="color: #ff6b6b;"></i>
+                    Cardiovascular Disease
+                </h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="chest_pain" id="chest_pain" value="1">
+                            <label class="form-check-label" for="chest_pain">Chest pain or discomfort</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="shortness_breath" id="shortness_breath" value="1">
+                            <label class="form-check-label" for="shortness_breath">Shortness of breath</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="fatigue" id="fatigue" value="1">
+                            <label class="form-check-label" for="fatigue">Easily fatigued on mild exertion</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="irregular_heartbeat" id="irregular_heartbeat" value="1">
+                            <label class="form-check-label" for="irregular_heartbeat">Irregular heartbeat or palpitations</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="swelling_legs" id="swelling_legs" value="1">
+                            <label class="form-check-label" for="swelling_legs">Swelling in ankles/legs</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="blood_pressure" class="form-label">Blood Pressure (mmHg)</label>
+                            <input type="number" class="form-control" id="blood_pressure" name="blood_pressure">
+                        </div>
+                        <div class="mb-3">
+                            <label for="cholesterol" class="form-label">Cholesterol Level (mg/dL)</label>
+                            <input type="number" class="form-control" id="cholesterol" name="cholesterol">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diabetic Nephropathy Section -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-filter" style="color: #9370DB;"></i>
+                    Diabetic Nephropathy (Kidney Disease)
+                </h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="proteinuria" id="proteinuria" value="1">
+                            <label class="form-check-label" for="proteinuria">Protein in urine</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="swelling_ankles" id="swelling_ankles" value="1">
+                            <label class="form-check-label" for="swelling_ankles">Swelling in ankles</label>
+                        </div>
+                     
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="fatigue" id="fatigue_neph" value="1">
+                            <label class="form-check-label" for="fatigue_neph">Fatigue</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="nausea" id="nausea" value="1">
+                            <label class="form-check-label" for="nausea">Nausea</label>
+                        </div>
+                        
+                    </div>
+                    <div class="col-md-6">
+                       <div class="mb-3">
+                            <label for="creatinine_level" class="form-label">Creatinine Level (mg/dL)</label>
+                            <input type="number" class="form-control" id="creatinine_level" name="creatinine_level" step="0.1">
+                        </div>
+                        <div class="mb-3">
+                            <label for="urine_output" class="form-label">Urine Output (mL/day)</label>
+                            <input type="number" class="form-control" id="urine_output" name="urine_output">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diabetic Retinopathy Section -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-eye" style="color: #4CAF50;"></i>
+                    Diabetic Retinopathy
+                </h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="blurred_vision" id="blurred_vision" value="1">
+                            <label class="form-check-label" for="blurred_vision">Blurred vision</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="floaters" id="floaters" value="1">
+                            <label class="form-check-label" for="floaters">Floaters in vision</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="dark_spots" id="dark_spots" value="1">
+                            <label class="form-check-label" for="dark_spots">Dark spots in vision</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="vision_loss" id="vision_loss" value="1">
+                            <label class="form-check-label" for="vision_loss">Vision loss</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="eye_pain" id="eye_pain" value="1">
+                            <label class="form-check-label" for="eye_pain">Eye pain</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="glucose_level" class="form-label">Glucose Level (mg/dL)</label>
+                            <input type="number" class="form-control" id="glucose_level" name="glucose_level">
+                        </div>
+                       
+                        <div class="mb-3">
+                            <label for="duration_diabetes" class="form-label">Duration of Diabetes (years)</label>
+                            <input type="number" class="form-control" id="duration_diabetes" name="duration_diabetes">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Peripheral Neuropathy Section -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-brain" style="color: #FF9800;"></i>
+                    Peripheral Neuropathy
+                </h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="numbness" id="numbness" value="1">
+                            <label class="form-check-label" for="numbness">Numbness in hands/feet</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="tingling" id="tingling" value="1">
+                            <label class="form-check-label" for="tingling">Tingling sensation</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="burning_pain" id="burning_pain" value="1">
+                            <label class="form-check-label" for="burning_pain">Burning pain</label>
+                        </div>
+                       
+                    </div>
+                    <div class="col-md-6">
+                       <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="muscle_weakness" id="muscle_weakness" value="1">
+                            <label class="form-check-label" for="muscle_weakness">Muscle weakness</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="balance_problems" id="balance_problems" value="1">
+                            <label class="form-check-label" for="balance_problems">Balance problems</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fatty Liver Disease Section -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-droplet" style="color: #2196F3;"></i>
+                    Fatty Liver Disease
+                </h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="abdominal_pain" id="abdominal_pain" value="1">
+                            <label class="form-check-label" for="abdominal_pain">Abdominal pain</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="fatigue_liver" id="fatigue_liver" value="1">
+                            <label class="form-check-label" for="fatigue_liver">Fatigue</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="nausea_liver" id="nausea_liver" value="1">
+                            <label class="form-check-label" for="nausea_liver">Nausea</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="jaundice" id="jaundice" value="1">
+                            <label class="form-check-label" for="jaundice">Jaundice</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="swelling_abdomen" id="swelling_abdomen" value="1">
+                            <label class="form-check-label" for="swelling_abdomen">Swelling in abdomen</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                      
+                        <div class="mb-3">
+                            <label for="ast_level" class="form-label">AST Level (U/L)</label>
+                            <input type="number" class="form-control" id="ast_level" name="ast_level">
+                        </div>
+                        <div class="mb-3">
+                            <label for="alt_level" class="form-label">ALT Level (U/L)</label>
+                            <input type="number" class="form-control" id="alt_level" name="alt_level">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-check-circle me-2"></i>Submit Health Check
+                </button>
+            </div>
+        </form>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <footer class="footer">
+        <p>© 2024 Diabetes Prediction System | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </footer>
+</body>
+</html> 
