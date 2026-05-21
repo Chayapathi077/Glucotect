@@ -3,145 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diabetes Prediction - Records</title>
+    <title>Glucotect - Records</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-        }
-        .container {
-            flex: 1;
-            margin-bottom: 20px;
-        }
-        .glass-container {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 30px;
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-            flex: 1;
-        }
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-            padding: 0 20px;
-        }
-        .header-left {
-            display: flex;
-            align-items: center;
-        }
-        .health-icon {
-            font-size: 2rem;
-            color: #fff;
-            margin-right: 15px;
-        }
-        .header-text {
-            color: white;
-            font-size: 1.5rem;
-            font-weight: 500;
-            margin: 0;
-        }
-        .nav-button {
-            background: rgba(255, 255, 255, 0.15);
-            color: white;
-            text-decoration: none;
-            padding: 8px 15px;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(5px);
-            font-size: 0.9rem;
-        }
-        .nav-button:hover {
-            background: rgba(255, 255, 255, 0.25);
-            color: white;
-            transform: translateY(-2px);
-        }
-        .table {
-            margin-bottom: 0;
-        }
-        .table thead th {
-            color: white;
-            font-weight: 500;
-            text-align: center;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
-            padding: 15px;
-        }
-        .table tbody td {
-            color: rgba(255, 255, 255, 0.9);
-            text-align: center;
-            vertical-align: middle;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 12px;
-        }
-        .table tbody tr:hover {
-            background: rgba(255, 255, 255, 0.05);
-        }
-        .btn-danger {
-            background: rgba(220, 53, 69, 0.2);
-            border: 1px solid rgba(220, 53, 69, 0.3);
-            color: white;
-        }
-        .btn-danger:hover {
-            background: rgba(220, 53, 69, 0.3);
-            border: 1px solid rgba(220, 53, 69, 0.4);
-            color: white;
-        }
-        .risk-badge {
-            padding: 5px 10px;
-            border-radius: 15px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            display: inline-block;
-            min-width: 100px;
-        }
-        .risk-high {
-            background: rgba(220, 53, 69, 0.2);
-            color: #ff6b6b;
-            border: 1px solid rgba(220, 53, 69, 0.3);
-        }
-        .risk-low {
-            background: rgba(40, 167, 69, 0.2);
-            color: #51cf66;
-            border: 1px solid rgba(40, 167, 69, 0.3);
-        }
-        .footer {
-            text-align: center;
-            padding: 20px;
-            color: white;
-            font-size: 0.9rem;
-        }
-        .footer a {
-            color: white;
-            text-decoration: none;
-        }
-        .footer a:hover {
-            text-decoration: underline;
-        }
-    </style>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}?v=2.2" rel="stylesheet">
 </head>
 <body>
-    <div class="header">
-        <div class="header-left">
-            <i class="fas fa-heartbeat health-icon"></i>
-            <h1 class="header-text">Prediction Records</h1>
+    <div class="top-bar">
+        <div class="logo-container">
+            <div class="logo-icon-wrapper">
+                <i class="fas fa-wave-square logo-icon"></i>
+            </div>
+            <h1 class="logo-text">Glucotect</h1>
         </div>
-        <a href="/" class="nav-button">
-            <i class="fas fa-arrow-left me-2"></i>Back to Predictor
-        </a>
+        <div class="top-right">
+            <a href="/" class="nav-button">
+                <i class="fas fa-arrow-left" style="margin-right: 8px;"></i> Back to Predictor
+            </a>
+        </div>
     </div>
-<br>
-<br>
-    <div class="container">
+
+    <div class="content-wrapper">
+        <div class="container container-wide">
         <div class="glass-container">
             <div class="table-responsive">
                 <table class="table">
@@ -195,8 +79,72 @@
         </div>
     </div>
 
-    <footer class="footer">
-        <p>© 2024 Diabetes Prediction System | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
-    </footer>
+            </div>
+    <div class="bottom-bar">
+        <div class="footer-links">
+            <a href="#" class="footer-link" onclick="openModal('contactModal'); return false;"><i class="fas fa-phone outline-icon"></i> Contact</a>
+            <a href="#" class="footer-link" onclick="openModal('privacyModal'); return false;"><i class="fas fa-info-circle outline-icon"></i> Privacy Policy</a>
+        </div>
+        <div class="footer-copyright">
+            © 2026 Glucotect. All rights reserved.
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Get in Touch</h3>
+                <button class="modal-close" onclick="closeModal('contactModal'); event.stopPropagation(); return false;"><i class="fas fa-times" style="pointer-events: none;"></i></button>
+            </div>
+            <a href="https://wa.me/918310260713" class="contact-btn" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: white;">
+                <div class="contact-icon icon-whatsapp"><i class="fab fa-whatsapp"></i></div>
+                <div class="contact-text">
+                    <span class="contact-text-title">WhatsApp</span>
+                    <span class="contact-text-sub">+91 8310260713</span>
+                </div>
+            </a>
+            <a href="mailto:prajwaltex@gmail.com" class="contact-btn" style="margin-bottom:0; text-decoration: none; color: white;">
+                <div class="contact-icon icon-email"><i class="fas fa-envelope"></i></div>
+                <div class="contact-text">
+                    <span class="contact-text-title">Email Support</span>
+                    <span class="contact-text-sub">prajwaltex@gmail.com</span>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="privacyModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Privacy Policy</h3>
+                <button class="modal-close" onclick="closeModal('privacyModal'); event.stopPropagation(); return false;"><i class="fas fa-times" style="pointer-events: none;"></i></button>
+            </div>
+            <div class="privacy-content">
+                <p>Welcome to Glucotect. Your privacy is critically important to us. This policy outlines how we handle your data.</p>
+                <p><strong>1. Data Encryption:</strong> All health records and metrics are encrypted to ensure maximum security. We do not have access to the raw data you store.</p>
+                <p><strong>2. Authentication:</strong> We use industry-standard security to manage your prediction records and history safely.</p>
+                <p><strong>3. Use of Data:</strong> Your data is solely used to provide the predictive and assessment features of this application. We do not share your health data with any third parties.</p>
+                <p><strong>4. Local Storage:</strong> Certain data may be cached on your device to improve performance. This is secured and bound directly to your session scope.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+        // Close on clicking outside
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if(e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+    </script>
 </body>
 </html> 
