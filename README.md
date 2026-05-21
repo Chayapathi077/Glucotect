@@ -84,3 +84,6 @@ The system provides:
 - `diabetes_model.joblib`: Saved model
 - `scaler.joblib`: Saved feature scaler
 - `requirements.txt`: Required Python packages 
+
+## 📄 License
+© 2026 Glucotect. All rights reserved.
