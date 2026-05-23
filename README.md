@@ -207,4 +207,4 @@ Glucotect is an AI-powered, multi-model diabetes risk screening platform. Users 
 It is built with Flask (Python) on the backend, scikit-learn for all 6 machine learning models, SQLite for local data persistence, and a premium glassmorphic HTML/CSS UI that makes it feel like a professional medical-grade application — while remaining fully local, private, and fast.
 
 ## 📄 License
-© 2026 Glicotect. All rights reserved.
+© 2026 Glucotect. All rights reserved.
